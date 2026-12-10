@@ -31,6 +31,12 @@ Avant de créer, déplacer ou modifier un fichier dans `app/(pages)/`, consulte 
 
 Pour une tâche qui touche aux styles globaux, aux modules CSS ou aux classes Tailwind, consulte les [consignes CSS](app/AGENTS.md), y compris pour les styles dans `components/`.
 
+## Backend
+
+- Pour les routes HTTP et les controllers, consulte les [consignes API](app/api/AGENTS.md).
+- Pour l’organisation d’un domaine, sa logique métier, ses types ou ses tests, consulte les [consignes des modules](modules/AGENTS.md).
+- Pour une tâche liée à MongoDB ou Mongoose, consulte les [consignes de persistance](database/AGENTS.md), y compris lorsque les fichiers concernés sont dans un module métier.
+
 <!-- BEGIN:nextjs-agent-rules -->
 
 ## This is NOT the Next.js you know
