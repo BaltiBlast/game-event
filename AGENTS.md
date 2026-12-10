@@ -1,3 +1,36 @@
+# Consignes de l’application
+
+## Autorisation et clarification
+
+- N’installe aucun package sans l’autorisation explicite de l’utilisateur.
+- En cas de doute sur la manière de mettre en place une fonctionnalité, sur l’emplacement d’une ressource ou sur la manière de la créer, demande une précision à l’utilisateur avant de poursuivre sur ce point.
+
+## Technologies du projet
+
+| Technologie  | Rôle                                                 |
+| ------------ | ---------------------------------------------------- |
+| Next.js      | Framework full stack pour le frontend et le backend. |
+| React        | Développement des interfaces utilisateur.            |
+| TypeScript   | Langage et typage du projet.                         |
+| Tailwind CSS | Styles et design de l’interface.                     |
+| MongoDB      | Base de données.                                     |
+| Mongoose     | Modélisation et manipulation des données MongoDB.    |
+| Phaser       | Moteur de jeu 2D.                                    |
+| Better Auth  | Authentification et gestion des sessions.            |
+| Vitest       | Tests unitaires.                                     |
+
+## Composants React
+
+Avant de créer, déplacer ou modifier un fichier dans `components/`, consulte les [consignes des composants](components/AGENTS.md).
+
+## Pages
+
+Avant de créer, déplacer ou modifier un fichier dans `app/(pages)/`, consulte les [consignes des pages](app/%28pages%29/AGENTS.md).
+
+## Styles CSS
+
+Pour une tâche qui touche aux styles globaux, aux modules CSS ou aux classes Tailwind, consulte les [consignes CSS](app/AGENTS.md), y compris pour les styles dans `components/`.
+
 <!-- BEGIN:nextjs-agent-rules -->
 
 ## This is NOT the Next.js you know
