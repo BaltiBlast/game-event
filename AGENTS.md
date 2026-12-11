@@ -29,13 +29,22 @@ Avant de créer, déplacer ou modifier un fichier dans `app/(pages)/`, consulte 
 
 ## Styles CSS
 
-Pour une tâche qui touche aux styles globaux, aux modules CSS ou aux classes Tailwind, consulte les [consignes CSS](app/AGENTS.md), y compris pour les styles dans `app/components/`.
+Pour toute tâche qui concerne l’apparence de l’application, consulte les [consignes CSS](app/AGENTS.md).
 
 ## Backend
 
 - Pour les routes HTTP et les controllers, consulte les [consignes API](app/api/AGENTS.md).
 - Pour l’organisation d’un domaine, sa logique métier, ses types ou ses tests, consulte les [consignes des modules](modules/AGENTS.md).
 - Pour une tâche liée à MongoDB ou Mongoose, consulte les [consignes de persistance](database/AGENTS.md), y compris lorsque les fichiers concernés sont dans un module métier.
+
+## Vérifications de fin de tâche
+
+- Relis les fichiers modifiés et vérifie la cohérence de leurs imports.
+- Vérifie que les modifications respectent les conventions architecturales du projet.
+- Exécute les vérifications de typage, de compilation et les tests pertinents avec les outils disponibles dans le projet.
+- Ne supprime ni n’assouplis un test dans le seul but de masquer un dysfonctionnement.
+- Signale les erreurs rencontrées et indique les vérifications qui n’ont pas pu être effectuées.
+- Présente un récapitulatif concis des modifications réalisées.
 
 <!-- BEGIN:nextjs-agent-rules -->
 

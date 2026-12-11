@@ -8,4 +8,4 @@ Utilise `page.tsx` comme point d’entrée de chaque page. Place les fichiers pr
 - `page.test.tsx` contient les tests propres à la page.
 - `page.types.ts` contient les types propres à la page.
 
-Les composants React utilisés par les pages vivent dans `app/components/` et suivent les [consignes des composants](../components/AGENTS.md). Pour créer, déplacer ou restructurer une page, suis la [procédure des pages](../../.agents/skills/pages/SKILL.md).
+Les composants React utilisés par les pages vivent dans `app/components/` et suivent les [consignes des composants](../components/AGENTS.md). Pour intervenir sur une page, suis la [procédure des pages](../../.agents/skills/pages/SKILL.md).

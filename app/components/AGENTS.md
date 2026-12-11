@@ -11,4 +11,4 @@ Range tous les composants React de l’interface dans `app/components/`. Crée u
 
 Crée `<Nom>.tsx` pour le composant. Ajoute les fichiers de styles, de tests ou de types uniquement lorsque tu as du contenu à y ranger.
 
-Pour créer, déplacer ou restructurer un composant, suis la procédure de [création et de vérification des composants](../../.agents/skills/components/SKILL.md).
+Pour intervenir sur un composant, suis la [procédure des composants](../../.agents/skills/components/SKILL.md).

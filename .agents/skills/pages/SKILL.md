@@ -1,11 +1,11 @@
 ---
 name: pages
-description: Créer, déplacer ou restructurer une page Next.js dans le groupe de routes app/(pages) de ce dépôt.
+description: Créer, modifier, déplacer ou refactoriser une page Next.js dans le groupe de routes app/(pages).
 ---
 
-# Créer ou restructurer une page Next.js
+# Faire évoluer une page Next.js
 
 1. Lis `app/(pages)/AGENTS.md` et consulte les guides Next.js locaux pertinents indiqués dans l’`AGENTS.md` racine.
-2. Détermine l’URL attendue et crée ou déplace `page.tsx` dans le dossier correspondant sous `app/(pages)/`. Lors d’un déplacement, préserve l’URL publique sauf si la tâche demande de la changer. Vérifie que le nouvel emplacement ne fait pas doublon avec une autre page.
-3. Rattache les styles, les types et les tests propres à la page selon les besoins. Adapte les imports après un déplacement. Si la tâche implique de créer ou de modifier un composant React, consulte aussi `app/components/AGENTS.md`.
-4. Vérifie que la page est accessible à l’URL attendue et lance les vérifications disponibles pour les fichiers modifiés.
+2. Identifie l’URL attendue et le point d’entrée `page.tsx`. Pour une page existante, préserve son URL publique et son comportement sauf changement demandé. Lors d’une création ou d’un déplacement, vérifie que l’emplacement ne fait pas doublon avec une autre page.
+3. Garde les styles, les types et les tests propres à la page dans son dossier. Adapte les imports après un déplacement. Pour intervenir sur un composant React, suis la [procédure des composants](../components/SKILL.md). Pour une modification visuelle ou des tests de page, suis la [procédure CSS](../css/SKILL.md) ou la [procédure Vitest](../vitest/SKILL.md) selon le besoin.
+4. Vérifie que la page est accessible à l’URL attendue.

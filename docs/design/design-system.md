@@ -14,7 +14,7 @@ Direction retenue : RPG / aventure, pixel art moderne, palette Forest (vert for�
 
 ## 2. Couleurs communes
 
-Déclarer les variables CSS sémantiques dans `app/globals.css`. La colonne sombre est la référence initiale ; la colonne claire est une proposition à décliner et à valider. Les composants consomment les variables selon leur rôle, jamais selon une couleur codée en dur.
+Déclarer les variables CSS sémantiques dans `app/globals.css`. La colonne sombre est la référence initiale ; la colonne claire est une proposition à décliner et à valider. Les composants consomment les variables selon leur rôle, jamais selon une couleur codée en dur. Les alias Tailwind suivent les variables du thème actif.
 
 ### Couleurs de marque (stables entre les thèmes)
 
@@ -88,23 +88,16 @@ Utiliser une grille d'espacement de 4 px : 4, 8, 12, 16, 24, 32, 48, 64, 96 px. 
 
 - Bouton primaire : doré, texte sombre, contour et relief en pixels. Bouton secondaire : fond transparent ou surface, contour vert, texte lisible. Les liens ne sont pas systématiquement des boutons.
 - Cartes : surfaces sobres, bordures pixelisées, contenu moderne et lisible. Champs : contours visibles, labels explicites et erreurs textuelles.
-- Iconographie : pictogrammes pixel art cohérents ; Pixelarticons est une piste, pas une dépendance validée. Les illustrations décoratives peuvent être des assets séparés si validées, notamment la bannière du hero. Ne pas générer d'autres images dans cette tâche.
+- Iconographie : pictogrammes pixel art cohérents ; Pixelarticons est une piste, pas une dépendance validée. Les illustrations décoratives peuvent être des assets séparés si validées, notamment la bannière du hero.
 - Aucun texte, bouton ni navigation ne doit être fusionné dans une image. Utiliser du HTML sémantique pour le contenu et du CSS/SVG pour les formes d'interface. Préserver la netteté des sprites lorsqu'ils sont agrandis et éviter les filtres qui les rendent flous.
 - Les règles de formes complexes pourront être implémentées avec des CSS Modules, notamment `clip-path` ou pseudo-éléments. Ne pas couper les indicateurs de focus ni les zones interactives.
 
 ## 6. Thèmes et tailles d'écran
 
-Prévoir une source unique de variables CSS pour les deux thèmes. Proposition initiale : `:root` contient le thème sombre de référence, un attribut `data-theme="light"` permet de remplacer les variables sémantiques sur l'élément racine. Le futur sélecteur pourra proposer Sombre, Clair et Système ; ne pas développer sa logique maintenant. Définir `color-scheme` en cohérence avec le thème. Ne pas dupliquer les composants pour le changement de thème.
+Prévoir une source unique de variables CSS pour les deux thèmes. Proposition initiale : `:root` contient le thème sombre de référence, un attribut `data-theme="light"` permet de remplacer les variables sémantiques sur l'élément racine. Le futur sélecteur pourra proposer Sombre, Clair et Système. Définir `color-scheme` en cohérence avec le thème. Ne pas dupliquer les composants pour le changement de thème.
 
-L'architecture graphique est hybride : SmallScreen et LargeScreen partagent les mêmes tokens et le même design system. Adapter les composants en CSS/Tailwind lorsque la différence est simple ; séparer les compositions lorsque le besoin est réel. Une séparation à partir de 1024 px est une proposition de travail, non une règle figée ; conserver l'échelle Tailwind existante. Les ressources du hero desktop et mobile pourront différer. Tester à terme autour de 360, 768, 1024 et 1440 px, ainsi qu'avec le zoom et la navigation clavier.
+L'architecture graphique est hybride : SmallScreen et LargeScreen partagent les mêmes tokens et le même design system. Adapter les composants en CSS/Tailwind lorsque la différence est simple ; séparer les compositions lorsque le besoin est réel. Une séparation à partir de 1024 px est une proposition de travail, non une règle figée ; conserver l'échelle Tailwind existante. Les ressources du hero desktop et mobile pourront différer. Tester autour de 360, 768, 1024 et 1440 px, ainsi qu'avec le zoom et la navigation clavier.
 
-## 7. Travail demandé à Codex — fondations uniquement
+## 7. Contrastes et accessibilité
 
-1. Lire `AGENTS.md`, les instructions CSS et les Skills pertinents du dépôt avant toute modification.
-2. Examiner `app/globals.css`, la configuration Tailwind et les polices existantes. Préserver les imports, les conventions et les variables existantes qui restent utiles.
-3. Déclarer les variables de marque, les variables sémantiques et les tokens communs dans `app/globals.css`. Exposer les tokens utiles à Tailwind selon la version installée, avec des alias sémantiques (par exemple `bg-background`, `text-primary`, `border-border`), sans dupliquer les valeurs hexadécimales ni créer de références CSS circulaires. S'assurer que les alias suivent le thème actif.
-4. Définir les bases minimales de typographie, couleurs de fond et de texte, et le comportement des thèmes au niveau CSS. Ne pas imposer de styles globaux spécifiques à une future page ou à un composant non créé.
-5. Vérifier les contrastes (WCAG AA : 4,5:1 pour les textes ordinaires et 3:1 pour les grands textes et les limites de contrôles nécessaires), les variables, le typage et la compilation avec les commandes disponibles. Vérifier aussi les combinaisons dans les états interactifs lorsqu'elles sont utilisées.
-6. Rendre compte des changements, des décisions prises et des vérifications effectuées ou impossibles.
-
-Ne pas intégrer la landing page, ne pas créer les composants, ne pas ajouter de logique de sélection du thème, ne pas installer de package et ne pas modifier les configurations sans nécessité et autorisation. Ne pas modifier le wording ni créer les variantes SmallScreen/LargeScreen à ce stade. Si une convention existante entre en conflit avec cette charte, signaler le conflit avant de la modifier.
+Vérifier les contrastes selon les seuils WCAG AA (4,5:1 pour les textes ordinaires et 3:1 pour les grands textes et les limites de contrôles nécessaires). Vérifier aussi les combinaisons de couleurs dans les états interactifs lorsqu'elles sont utilisées.

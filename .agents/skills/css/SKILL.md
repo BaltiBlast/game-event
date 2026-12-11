@@ -1,11 +1,11 @@
 ---
 name: css
-description: Ajouter ou modifier les styles globaux, les modules CSS ou les classes Tailwind dans ce dépôt Next.js.
+description: Intervenir sur l’apparence de l’application, notamment les styles globaux, les modules CSS et les classes Tailwind.
 ---
 
 # Ajouter ou modifier des styles
 
-1. Lis `app/AGENTS.md`, les consignes locales des fichiers concernés et le guide CSS de la version de Next.js installée dans `node_modules/next/dist/docs/app/getting-started/css.md`.
-2. Examine la portée du changement. Pour une règle partagée à l’échelle de l’application, utilise `app/globals.css` et déclare ses variables partagées dans `:root`. Pour une règle propre à une page ou à un composant, utilise son module CSS local. Place les classes utilitaires Tailwind dans le JSX concerné.
+1. Lis `app/AGENTS.md`, la [charte graphique](../../../docs/design/design-system.md) et les consignes locales des fichiers concernés. Pour les changements de code, consulte le guide CSS de la version de Next.js installée dans `node_modules/next/dist/docs/app/getting-started/css.md`.
+2. Repère dans `app/globals.css` les variables sémantiques et les utilitaires Tailwind associés qui correspondent au rôle visuel recherché. Choisis l’emplacement des règles selon leur portée et les consignes CSS.
 3. Applique le changement à l’emplacement choisi. Si tu ajoutes un module CSS, importe-le dans la page ou le composant qui l’utilise.
-4. Lance les vérifications disponibles. Si tu peux prévisualiser le rendu, contrôle les écrans et les états affectés, y compris les autres écrans qui utilisent une règle ou une variable globale modifiée.
+4. Si tu peux prévisualiser le rendu, contrôle les écrans et les états affectés, y compris les autres écrans qui utilisent une règle ou une variable globale modifiée.
