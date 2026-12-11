@@ -21,7 +21,7 @@
 
 ## Composants React
 
-Avant de créer, déplacer ou modifier un fichier dans `components/`, consulte les [consignes des composants](components/AGENTS.md).
+Avant de créer, déplacer ou modifier un fichier dans `app/components/`, consulte les [consignes des composants](app/components/AGENTS.md).
 
 ## Pages
 
@@ -29,7 +29,7 @@ Avant de créer, déplacer ou modifier un fichier dans `app/(pages)/`, consulte 
 
 ## Styles CSS
 
-Pour une tâche qui touche aux styles globaux, aux modules CSS ou aux classes Tailwind, consulte les [consignes CSS](app/AGENTS.md), y compris pour les styles dans `components/`.
+Pour une tâche qui touche aux styles globaux, aux modules CSS ou aux classes Tailwind, consulte les [consignes CSS](app/AGENTS.md), y compris pour les styles dans `app/components/`.
 
 ## Backend
 
