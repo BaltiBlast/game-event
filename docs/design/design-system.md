@@ -4,7 +4,11 @@
 
 Cette charte fixe les fondations graphiques communes de GameEvent, une application permettant d'envoyer des invitations sous forme de mini-jeux d'exploration 2D et de recueillir les réponses des invités.
 
-La référence visuelle est la **deuxième maquette de la landing page (version sombre)**, à ranger dans `docs/design/mockups/landing-desktop.png`. Le visuel du hero sans texte est à ranger dans `public/assets/landing/hero-background.png`. Si ces fichiers ne sont pas présents, ne pas inventer leur contenu.
+La [maquette de la landing page](mockups/landing-desktop.png) est la référence visuelle du thème sombre et de l’intégration LargeScreen. Le wording de la maquette est provisoire.
+
+Range les futures maquettes dans `docs/design/mockups/`. Les maquettes servent exclusivement de références visuelles de développement. Ne les utilise jamais directement pour afficher l’interface de l’application.
+
+Le visuel du hero sans texte est à ranger dans `public/assets/landing/hero-background.png`. S’il est absent, ne pas inventer son contenu.
 
 Direction retenue : RPG / aventure, pixel art moderne, palette Forest (vert forêt et doré), composants pixelisés, interface lisible et sobre. Le thème sombre est la référence graphique. Le thème clair doit conserver la même identité et reste à valider visuellement. Les couleurs ci-dessous sont une normalisation proposée des nuances de la maquette, pas une extraction exhaustive de ses textures.
 
