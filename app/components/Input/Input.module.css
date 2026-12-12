@@ -1,0 +1,62 @@
+.frame {
+  --step: var(--border-width);
+  --corner: var(--pixel-cut-sm);
+  --edge: var(--color-border);
+  --surface: var(--color-surface);
+  --staircase: polygon(
+    var(--corner) 0, calc(100% - var(--corner)) 0,
+    calc(100% - var(--corner)) var(--step), calc(100% - var(--step)) var(--step),
+    calc(100% - var(--step)) var(--corner), 100% var(--corner),
+    100% calc(100% - var(--corner)), calc(100% - var(--step)) calc(100% - var(--corner)),
+    calc(100% - var(--step)) calc(100% - var(--step)), calc(100% - var(--corner)) calc(100% - var(--step)),
+    calc(100% - var(--corner)) 100%, var(--corner) 100%,
+    var(--corner) calc(100% - var(--step)), var(--step) calc(100% - var(--step)),
+    var(--step) calc(100% - var(--corner)), 0 calc(100% - var(--corner)),
+    0 var(--corner), var(--step) var(--corner),
+    var(--step) var(--step), var(--corner) var(--step)
+  );
+}
+
+.frame::before,
+.frame::after {
+  position: absolute;
+  pointer-events: none;
+  clip-path: var(--staircase);
+  content: "";
+}
+
+.frame::before {
+  z-index: -2;
+  inset: 0;
+  background-color: var(--edge);
+}
+
+.frame::after {
+  z-index: -1;
+  inset: var(--border-width);
+  background-color: var(--surface);
+  box-shadow: inset 0 var(--shadow-offset-sm) 0 var(--color-background);
+}
+
+.frame:has(.input[readonly]) {
+  --surface: var(--color-surface-raised);
+}
+
+.frame:has(.input:disabled) {
+  --surface: var(--color-navigation);
+}
+
+@media (hover: hover) {
+  .frame:has(.input:where(:enabled:not([readonly]):hover)) {
+    --edge: var(--color-secondary);
+  }
+}
+
+.frame:has(.input[aria-invalid="true"], .input[aria-invalid="grammar"], .input[aria-invalid="spelling"]) {
+  --edge: var(--color-danger);
+}
+
+.input:focus {
+  outline: var(--border-width) solid var(--color-focus);
+  outline-offset: var(--shadow-offset-sm);
+}

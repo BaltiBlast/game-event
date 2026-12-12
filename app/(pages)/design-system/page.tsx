@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import Button from "@/app/components/Button/Button";
 import Card from "@/app/components/Card/Card";
 import DesignSystemThemeSwitcher from "@/app/components/DesignSystemThemeSwitcher/DesignSystemThemeSwitcher";
+import Input from "@/app/components/Input/Input";
 
 import styles from "./page.module.css";
 
@@ -128,6 +129,21 @@ export default function DesignSystemPage() {
                 <Button variant="secondary">Voir les détails</Button>
               </div>
             </Card>
+          </div>
+        </section>
+
+        <section aria-labelledby="input" className={sectionClass}>
+          <h2 id="input" className="mb-6 font-pixel text-(length:--type-size-h2)">Input</h2>
+          <div className="grid items-start gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            <Input label="Champ texte vide" placeholder="Saisis un nom" />
+            <Input label="Champ prérempli" defaultValue="Carnet d’aventure" />
+            <Input label="Adresse e-mail" type="email" placeholder="exemple@gameevent.test" />
+            <Input label="Mot de passe" type="password" autoComplete="new-password" />
+            <Input label="Nom du groupe (obligatoire)" required />
+            <Input label="Pseudo" description="Ce nom sera visible par les autres joueurs." />
+            <Input label="Code d’invitation" defaultValue="XY" error="Saisis un code de 6 caractères." />
+            <Input label="Champ désactivé" defaultValue="Saisie indisponible" disabled />
+            <Input label="Champ en lecture seule" defaultValue="Mode exploration" readOnly />
           </div>
         </section>
 
