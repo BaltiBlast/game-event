@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 
 import Button from "@/app/components/Button/Button";
+import Card from "@/app/components/Card/Card";
 import DesignSystemThemeSwitcher from "@/app/components/DesignSystemThemeSwitcher/DesignSystemThemeSwitcher";
 
 import styles from "./page.module.css";
@@ -105,6 +106,28 @@ export default function DesignSystemPage() {
                 <Button variant="secondary" disabled>Indisponible</Button>
               </div>
             </div>
+          </div>
+        </section>
+
+        <section aria-labelledby="card" className={sectionClass}>
+          <h2 id="card" className="mb-6 font-pixel text-(length:--type-size-h2)">Card</h2>
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            <Card>
+              <h3 className="mb-2 font-pixel text-(length:--type-size-card-title)">Default</h3>
+              <p className="text-ui-text-muted">Surface standard et contour vert.</p>
+            </Card>
+            <Card variant="raised">
+              <h3 className="mb-2 font-pixel text-(length:--type-size-card-title)">Raised</h3>
+              <p className="text-ui-text-muted">Surface élevée avec un relief accentué.</p>
+            </Card>
+            <Card variant="highlighted">
+              <h3 className="mb-2 font-pixel text-(length:--type-size-card-title)">Highlighted</h3>
+              <p className="mb-4 text-ui-text-muted">Surface standard et contour doré.</p>
+              <div className="flex flex-wrap gap-3">
+                <Button>Commencer</Button>
+                <Button variant="secondary">Voir les détails</Button>
+              </div>
+            </Card>
           </div>
         </section>
 

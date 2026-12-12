@@ -1,0 +1,60 @@
+.card {
+  --step: var(--pixel-cut-sm);
+  --corner: var(--pixel-cut-md);
+  --face: var(--color-surface);
+  --edge: var(--color-border);
+  --depth: var(--shadow-offset-sm);
+  --staircase: polygon(
+    var(--corner) 0, calc(100% - var(--corner)) 0,
+    calc(100% - var(--corner)) var(--step), calc(100% - var(--step)) var(--step),
+    calc(100% - var(--step)) var(--corner), 100% var(--corner),
+    100% calc(100% - var(--corner)), calc(100% - var(--step)) calc(100% - var(--corner)),
+    calc(100% - var(--step)) calc(100% - var(--step)), calc(100% - var(--corner)) calc(100% - var(--step)),
+    calc(100% - var(--corner)) 100%, var(--corner) 100%,
+    var(--corner) calc(100% - var(--step)), var(--step) calc(100% - var(--step)),
+    var(--step) calc(100% - var(--corner)), 0 calc(100% - var(--corner)),
+    0 var(--corner), var(--step) var(--corner),
+    var(--step) var(--step), var(--corner) var(--step)
+  );
+}
+
+.card[data-variant="raised"] {
+  --face: var(--color-surface-raised);
+  --depth: var(--shadow-offset-md);
+}
+
+.card[data-variant="highlighted"] {
+  --edge: var(--color-accent-text);
+}
+
+/* Clip the decorative layers so the content and its focus outlines remain visible. */
+.card::before,
+.card::after,
+.surface {
+  position: absolute;
+  pointer-events: none;
+  clip-path: var(--staircase);
+}
+
+.card::before,
+.card::after {
+  inset: 0;
+  content: "";
+}
+
+.card::before {
+  z-index: -3;
+  background-color: var(--color-shadow);
+  transform: translateY(var(--depth));
+}
+
+.card::after {
+  z-index: -2;
+  background-color: var(--edge);
+}
+
+.surface {
+  z-index: -1;
+  inset: var(--border-width);
+  background-color: var(--face);
+}
