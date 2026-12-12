@@ -88,7 +88,8 @@ Utiliser une grille d'espacement de 4 px : 4, 8, 12, 16, 24, 32, 48, 64, 96 px. 
 
 - Bouton primaire : doré, texte sombre, contour et relief en pixels. Bouton secondaire : fond transparent ou surface, contour vert, texte lisible. Les liens ne sont pas systématiquement des boutons.
 - Cartes : surfaces sobres, bordures pixelisées, contenu moderne et lisible. Champs : contours visibles, labels explicites et erreurs textuelles.
-- Iconographie : pictogrammes pixel art cohérents ; Pixelarticons est une piste, pas une dépendance validée. Les illustrations décoratives peuvent être des assets séparés si validées, notamment la bannière du hero.
+- Iconographie : [Pixelarticons](https://pixelarticons.com/) est la source officielle de GameEvent. Le [catalogue gratuit v2.4.2](https://github.com/halfmage/pixelarticons/tree/c9ecc2da61afde85dbe539025e3d931c6152ad75/svg) fournit les tracés SVG sélectionnés. La [notice MIT originale](../../app/components/Icon/LICENSE.pixelarticons.txt) est conservée dans le dépôt. Ajoute toute future icône au registre `app/components/Icon/Icon.icons.ts` avant son utilisation et rends-la via `Icon`.
+- Laisse les icônes décoratives sans `label`. Donne un `label` à une icône porteuse d’une information autonome. Donne au bouton lui-même un nom accessible lorsqu’il contient uniquement une icône. Les illustrations décoratives validées peuvent être conservées comme assets, notamment la bannière du hero.
 - Aucun texte, bouton ni navigation ne doit être fusionné dans une image. Utiliser du HTML sémantique pour le contenu et du CSS/SVG pour les formes d'interface. Préserver la netteté des sprites lorsqu'ils sont agrandis et éviter les filtres qui les rendent flous.
 - Les règles de formes complexes pourront être implémentées avec des CSS Modules, notamment `clip-path` ou pseudo-éléments. Ne pas couper les indicateurs de focus ni les zones interactives.
 

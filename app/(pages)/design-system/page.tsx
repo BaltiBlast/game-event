@@ -3,6 +3,9 @@ import { notFound } from "next/navigation";
 import Button from "@/app/components/Button/Button";
 import Card from "@/app/components/Card/Card";
 import DesignSystemThemeSwitcher from "@/app/components/DesignSystemThemeSwitcher/DesignSystemThemeSwitcher";
+import Icon from "@/app/components/Icon/Icon";
+import { iconPaths } from "@/app/components/Icon/Icon.icons";
+import type { IconName } from "@/app/components/Icon/Icon.types";
 import Input from "@/app/components/Input/Input";
 
 import styles from "./page.module.css";
@@ -68,6 +71,16 @@ const typography = [
 ];
 
 const spacingSteps = [1, 2, 3, 4, 6, 8, 12, 16, 24];
+const iconNames = Object.keys(iconPaths) as IconName[];
+const iconSizes = [16, 24, 32, 48];
+const iconColors = [
+  { name: "star", label: "Accent doré", className: "text-ui-accent-text" },
+  { name: "plus", label: "Secondaire", className: "text-ui-secondary" },
+  { name: "info-box", label: "Information", className: "text-ui-text" },
+  { name: "check", label: "Succès", className: "text-ui-success" },
+  { name: "warning-diamond", label: "Avertissement", className: "text-ui-warning" },
+  { name: "close", label: "Erreur", className: "text-ui-danger" },
+] as const;
 
 const sectionClass = "border-(length:--border-width) border-ui-border bg-ui-surface p-4 sm:p-6";
 const captionClass = "wrap-anywhere font-mono text-(length:--type-size-small) text-ui-text-muted";
@@ -144,6 +157,49 @@ export default function DesignSystemPage() {
             <Input label="Code d’invitation" defaultValue="XY" error="Saisis un code de 6 caractères." />
             <Input label="Champ désactivé" defaultValue="Saisie indisponible" disabled />
             <Input label="Champ en lecture seule" defaultValue="Mode exploration" readOnly />
+          </div>
+        </section>
+
+        <section aria-labelledby="icon" className={sectionClass}>
+          <h2 id="icon" className="mb-6 font-pixel text-(length:--type-size-h2)">Icon</h2>
+          <ul className="mb-6 grid grid-cols-3 gap-2 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-8">
+            {iconNames.map((name) => (
+              <li key={name} className="grid min-w-0 justify-items-center gap-2 border border-ui-border bg-ui-background p-2 text-center">
+                <Icon name={name} />
+                <code className={captionClass}>{name}</code>
+              </li>
+            ))}
+          </ul>
+
+          <div className="grid gap-6 lg:grid-cols-2">
+            <div className="min-w-0">
+              <h3 className="mb-3 font-pixel text-(length:--type-size-h3)">Tailles</h3>
+              <ul className="flex flex-wrap items-end gap-4">
+                {iconSizes.map((size) => (
+                  <li key={size} className="grid justify-items-center gap-2 text-ui-accent-text">
+                    <Icon name="star" size={size} />
+                    <span className={captionClass}>{size} px</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div className="min-w-0">
+              <h3 className="mb-3 font-pixel text-(length:--type-size-h3)">Couleurs sémantiques</h3>
+              <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+                {iconColors.map(({ name, label, className }) => (
+                  <li key={label} className="flex min-w-0 flex-wrap items-center gap-2">
+                    <Icon name={name} className={className} />
+                    <span className="wrap-anywhere text-(length:--type-size-small)">{label}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+
+          <h3 className="mb-3 mt-6 font-pixel text-(length:--type-size-h3)">Avec Button</h3>
+          <div className="flex flex-wrap items-center gap-4">
+            <Button><Icon name="plus" size={16} /> Ajouter</Button>
+            <Button variant="secondary" aria-label="Rechercher"><Icon name="search" /></Button>
           </div>
         </section>
 
