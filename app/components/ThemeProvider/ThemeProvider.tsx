@@ -19,9 +19,12 @@ type ThemeContextValue = ThemeState & {
   setPreference: (preference: ThemePreference) => void;
 };
 
+type ThemeProviderProps = { children: ReactNode };
+
 const ThemeContext = createContext<ThemeContextValue | null>(null);
 
-export default function ThemeProvider({ children }: { children: ReactNode }) {
+export default function ThemeProvider(props: ThemeProviderProps) {
+  const { children } = props;
   const [theme, setTheme] = useState<ThemeState>({
     preference: "dark",
     resolvedTheme: "dark",
