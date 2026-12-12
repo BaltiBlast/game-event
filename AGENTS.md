@@ -41,7 +41,8 @@ Pour toute tâche qui concerne l’apparence de l’application, consulte les [c
 
 - Relis les fichiers modifiés et vérifie la cohérence de leurs imports.
 - Vérifie que les modifications respectent les conventions architecturales du projet.
-- Exécute les vérifications de typage, de compilation et les tests pertinents avec les outils disponibles dans le projet.
+- Lance `npm run check` pour le typage et les tests, puis `npm run build` lorsque le changement concerne la compilation. Pour cibler des tests, suis la [procédure Vitest](.agents/skills/vitest/SKILL.md).
+- Le projet fonctionne volontairement sans linter.
 - Ne supprime ni n’assouplis un test dans le seul but de masquer un dysfonctionnement.
 - Signale les erreurs rencontrées et indique les vérifications qui n’ont pas pu être effectuées.
 - Présente un récapitulatif concis des modifications réalisées.
