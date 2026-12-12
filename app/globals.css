@@ -6,7 +6,7 @@
   --app-font-sans: var(--font-geist-sans);
   --app-font-mono: var(--font-geist-mono);
   --font-body: var(--app-font-sans), sans-serif;
-  --font-display: "Pixelify Sans", var(--app-font-mono), monospace;
+  --font-display: var(--font-pixelify-sans), var(--app-font-mono), monospace;
   --font-code: var(--app-font-mono), monospace;
 
   /* Marque */
