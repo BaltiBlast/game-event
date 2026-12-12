@@ -8,7 +8,7 @@ La [maquette de la landing page](mockups/landing-desktop.png) est la référence
 
 Range les futures maquettes dans `docs/design/mockups/`. Les maquettes servent exclusivement de références visuelles de développement. Ne les utilise jamais directement pour afficher l’interface de l’application.
 
-Le visuel du hero sans texte est à ranger dans `public/assets/landing/hero-background.png`. S’il est absent, ne pas inventer son contenu.
+Le [fond du hero LargeScreen](../../public/assets/landing/hero-background-large.png) est fourni sans texte. Les textes et les éléments interactifs seront superposés en HTML et CSS lors de l’intégration. Une ressource dédiée à la composition SmallScreen pourra être ajoutée ultérieurement.
 
 Direction retenue : RPG / aventure, pixel art moderne, palette Forest (vert forêt et doré), composants pixelisés, interface lisible et sobre. Le thème sombre est la référence graphique. Le thème clair doit conserver la même identité et reste à valider visuellement. Les couleurs ci-dessous sont une normalisation proposée des nuances de la maquette, pas une extraction exhaustive de ses textures.
 
