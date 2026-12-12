@@ -1,7 +1,5 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono, Pixelify_Sans } from "next/font/google";
-import ThemeProvider from "./components/ThemeProvider/ThemeProvider";
-import { themeInitScript } from "./components/ThemeProvider/theme";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -31,16 +29,9 @@ export default function RootLayout(props: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      data-theme="dark"
-      suppressHydrationWarning
       className={`${geistSans.variable} ${geistMono.variable} ${pixelifySans.variable} h-full antialiased`}
     >
-      <head>
-        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
-      </head>
-      <body className="min-h-full flex flex-col">
-        <ThemeProvider>{children}</ThemeProvider>
-      </body>
+      <body className="min-h-full flex flex-col">{children}</body>
     </html>
   );
 }

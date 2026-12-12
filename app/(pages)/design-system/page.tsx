@@ -1,13 +1,15 @@
 import { notFound } from "next/navigation";
 
+import Badge from "@/app/components/Badge/Badge";
 import Button from "@/app/components/Button/Button";
 import Card from "@/app/components/Card/Card";
 import Checkbox from "@/app/components/Checkbox/Checkbox";
-import DesignSystemThemeSwitcher from "@/app/components/DesignSystemThemeSwitcher/DesignSystemThemeSwitcher";
 import Icon from "@/app/components/Icon/Icon";
 import { iconPaths } from "@/app/components/Icon/Icon.icons";
 import type { IconName } from "@/app/components/Icon/Icon.types";
 import Input from "@/app/components/Input/Input";
+import ProgressBar from "@/app/components/ProgressBar/ProgressBar";
+import Select from "@/app/components/Select/Select";
 import Textarea from "@/app/components/Textarea/Textarea";
 
 import styles from "./page.module.css";
@@ -94,11 +96,10 @@ export default function DesignSystemPage() {
 
   return (
     <main lang="fr" className="mx-auto w-full max-w-(--content-max-width) px-4 py-8 sm:px-8 sm:py-12">
-      <header className="mb-8 flex flex-wrap items-end justify-between gap-6 border-b-(length:--border-width) border-ui-border pb-6">
+      <header className="mb-8 border-b-(length:--border-width) border-ui-border pb-6">
         <h1 className="font-pixel text-(length:--type-size-h1-small) leading-(--type-leading-heading) text-ui-accent-text lg:text-(length:--type-size-h1-large)">
           Design System GameEvent
         </h1>
-        <DesignSystemThemeSwitcher />
       </header>
 
       <div className="grid gap-6">
@@ -147,6 +148,53 @@ export default function DesignSystemPage() {
           </div>
         </section>
 
+        <section aria-labelledby="badge" className={sectionClass}>
+          <h2 id="badge" className="mb-6 font-pixel text-(length:--type-size-h2)">Badge</h2>
+          <div className="mb-6 flex flex-wrap items-start gap-3">
+            <Badge>Brouillon</Badge>
+            <Badge variant="success"><Icon name="check" size={16} /> Confirmé</Badge>
+            <Badge variant="warning"><Icon name="warning-diamond" size={16} /> À vérifier</Badge>
+            <Badge variant="danger">Annulé</Badge>
+            <Badge variant="accent"><Icon name="star" size={16} /> En vedette</Badge>
+          </div>
+          <div className="grid items-start gap-4 sm:grid-cols-2">
+            <div className="min-w-0">
+              <h3 className="mb-3 font-pixel text-(length:--type-size-card-title)">Libellé long</h3>
+              <Badge variant="warning">
+                <Icon name="warning-diamond" size={16} />
+                La confirmation du point de rendez-vous est encore attendue avant le départ de l’aventure.
+              </Badge>
+            </div>
+            <Card>
+              <h3 className="mb-3 font-pixel text-(length:--type-size-card-title)">Aventure en forêt</h3>
+              <div className="flex flex-wrap items-start gap-2">
+                <Badge variant="success">Places disponibles</Badge>
+                <Badge><Icon name="users" size={16} /> En groupe</Badge>
+                <Badge variant="accent">Découverte</Badge>
+              </div>
+            </Card>
+          </div>
+        </section>
+
+        <section aria-labelledby="progressbar" className={sectionClass}>
+          <h2 id="progressbar" className="mb-6 font-pixel text-(length:--type-size-h2)">ProgressBar</h2>
+          <div className="grid items-start gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            <ProgressBar label="Départ" value={0} showValue />
+            <ProgressBar label="Premier quart" value={25} showValue />
+            <ProgressBar label="En cours" value={65} showValue />
+            <ProgressBar label="Terminé" value={100} showValue />
+            <ProgressBar label="Progression décimale (37,5 sur 100)" value={37.5} showValue />
+            <ProgressBar label="Objectifs atteints" value={65} variant="success" showValue />
+            <ProgressBar label="Participants prêts (18 sur 25)" value={18} max={25} showValue />
+            <ProgressBar label="Préparation de l’itinéraire" value={42} />
+            <ProgressBar label="Progression du groupe vers le point de rendez-vous au-delà du pont de pierre" value={48} showValue />
+          </div>
+          <Card className="mt-6">
+            <h3 className="mb-3 font-pixel text-(length:--type-size-card-title)">Aventure en forêt</h3>
+            <ProgressBar label="Étapes terminées (3 sur 4)" value={3} max={4} variant="success" showValue />
+          </Card>
+        </section>
+
         <section aria-labelledby="input" className={sectionClass}>
           <h2 id="input" className="mb-6 font-pixel text-(length:--type-size-h2)">Input</h2>
           <div className="grid items-start gap-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -186,6 +234,53 @@ export default function DesignSystemPage() {
             <Checkbox label="Option indisponible" disabled />
             <Checkbox label="Option active et verrouillée" defaultChecked disabled />
             <Checkbox label="Je souhaite recevoir les informations sur les prochaines aventures et les activités de mon groupe." />
+          </div>
+        </section>
+
+        <section aria-labelledby="select" className={sectionClass}>
+          <h2 id="select" className="mb-6 font-pixel text-(length:--type-size-h2)">Select</h2>
+          <div className="grid items-start gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            <Select label="Sans sélection initiale" defaultValue="">
+              <option value="" disabled>Choisis un parcours</option>
+              <option value="forest">Sentier de la forêt</option>
+              <option value="lake">Boucle du lac</option>
+            </Select>
+            <Select label="Sélection initiale" defaultValue="afternoon">
+              <option value="morning">Matin</option>
+              <option value="afternoon">Après-midi</option>
+            </Select>
+            <Select label="Niveau (obligatoire)" required defaultValue="">
+              <option value="" disabled>Choisis un niveau</option>
+              <option value="discovery">Découverte</option>
+              <option value="challenge">Défi</option>
+            </Select>
+            <Select label="Langue" description="Cette langue sera utilisée pour les consignes.">
+              <option value="fr">Français</option>
+              <option value="en">Anglais</option>
+            </Select>
+            <Select label="Point de départ" error="Choisis un point de départ." defaultValue="">
+              <option value="" disabled>Choisis un lieu</option>
+              <option value="village">Place du village</option>
+              <option value="bridge">Pont de pierre</option>
+            </Select>
+            <Select label="Champ désactivé" disabled>
+              <option value="locked">Itinéraire verrouillé</option>
+            </Select>
+            <Select label="Destinations regroupées">
+              <optgroup label="En forêt">
+                <option value="clearing">Clairière</option>
+                <option value="trail">Sentier</option>
+              </optgroup>
+              <optgroup label="Au village">
+                <option value="square">Place centrale</option>
+                <option value="market">Marché</option>
+              </optgroup>
+            </Select>
+            <Select label="Créneaux disponibles">
+              <option value="10">10 h</option>
+              <option value="14" disabled>14 h (complet)</option>
+              <option value="16">16 h</option>
+            </Select>
           </div>
         </section>
 
