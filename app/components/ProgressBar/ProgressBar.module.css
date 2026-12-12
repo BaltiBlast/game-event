@@ -1,0 +1,43 @@
+.track {
+  --corner: var(--border-width);
+  --staircase: polygon(
+    var(--corner) 0, calc(100% - var(--corner)) 0,
+    calc(100% - var(--corner)) var(--corner), 100% var(--corner),
+    100% calc(100% - var(--corner)), calc(100% - var(--corner)) calc(100% - var(--corner)),
+    calc(100% - var(--corner)) 100%, var(--corner) 100%,
+    var(--corner) calc(100% - var(--corner)), 0 calc(100% - var(--corner)),
+    0 var(--corner), var(--corner) var(--corner)
+  );
+  padding: var(--border-width);
+}
+
+.track::before,
+.track::after {
+  position: absolute;
+  inset: 0;
+  clip-path: var(--staircase);
+  content: "";
+}
+
+.track::before {
+  z-index: -2;
+  transform: translateY(var(--shadow-offset-sm));
+  background-color: var(--color-shadow);
+}
+
+.track::after {
+  z-index: -1;
+  background-color: var(--color-border);
+}
+
+.surface {
+  background-color: var(--color-surface-raised);
+}
+
+.fill {
+  background-color: var(--color-accent-text);
+}
+
+[data-variant="success"] > .track .fill {
+  background-color: var(--color-success);
+}

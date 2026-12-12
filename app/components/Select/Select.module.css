@@ -1,0 +1,27 @@
+.control {
+  appearance: none;
+}
+
+@media (forced-colors: active) {
+  .frame::before,
+  .frame::after,
+  .arrow {
+    display: none;
+  }
+
+  .control {
+    appearance: auto;
+    padding-inline-end: calc(var(--spacing) * 3);
+    border: var(--border-width) solid ButtonText;
+    background-color: Field;
+    color: FieldText;
+  }
+
+  .control:disabled {
+    color: GrayText;
+  }
+
+  .frame .control:focus {
+    outline-color: Highlight;
+  }
+}

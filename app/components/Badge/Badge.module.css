@@ -1,0 +1,59 @@
+.badge {
+  --stroke: calc(var(--border-width) / 2);
+  --corner: var(--border-width);
+  --edge: var(--color-border);
+  --face: var(--color-surface-raised);
+  color: var(--color-text-muted);
+}
+
+.badge[data-variant="success"] {
+  --tone: var(--color-success);
+}
+
+.badge[data-variant="warning"] {
+  --tone: var(--color-warning);
+}
+
+.badge[data-variant="danger"] {
+  --tone: var(--color-danger);
+}
+
+.badge:is([data-variant="success"], [data-variant="warning"], [data-variant="danger"]) {
+  --edge: var(--tone);
+  --face: color-mix(in srgb, var(--tone) 8%, var(--color-surface));
+  color: var(--tone);
+}
+
+.badge[data-variant="accent"] {
+  --edge: var(--color-accent-text);
+  --face: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+.badge::before,
+.badge::after {
+  position: absolute;
+  pointer-events: none;
+  clip-path: polygon(
+    var(--corner) 0, calc(100% - var(--corner)) 0,
+    calc(100% - var(--corner)) var(--corner), 100% var(--corner),
+    100% calc(100% - var(--corner)), calc(100% - var(--corner)) calc(100% - var(--corner)),
+    calc(100% - var(--corner)) 100%, var(--corner) 100%,
+    var(--corner) calc(100% - var(--corner)), 0 calc(100% - var(--corner)),
+    0 var(--corner), var(--corner) var(--corner)
+  );
+  content: "";
+}
+
+.badge::before {
+  z-index: -2;
+  inset: 0;
+  background-color: var(--edge);
+}
+
+.badge::after {
+  --corner: var(--stroke);
+  z-index: -1;
+  inset: var(--stroke);
+  background-color: var(--face);
+}
