@@ -1,0 +1,7 @@
+.smallShadow {
+  box-shadow: var(--shadow-offset-sm) var(--shadow-offset-sm) 0 var(--color-shadow);
+}
+
+.mediumShadow {
+  box-shadow: var(--shadow-offset-md) var(--shadow-offset-md) 0 var(--color-shadow);
+}

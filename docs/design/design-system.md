@@ -94,7 +94,13 @@ Utiliser une grille d'espacement de 4 px : 4, 8, 12, 16, 24, 32, 48, 64, 96 px. 
 
 ## 6. Thèmes et tailles d'écran
 
-Prévoir une source unique de variables CSS pour les deux thèmes. Proposition initiale : `:root` contient le thème sombre de référence, un attribut `data-theme="light"` permet de remplacer les variables sémantiques sur l'élément racine. Le futur sélecteur pourra proposer Sombre, Clair et Système. Définir `color-scheme` en cohérence avec le thème. Ne pas dupliquer les composants pour le changement de thème.
+`app/globals.css` fournit les variables sémantiques des deux thèmes. Le `ThemeProvider` applique le thème effectif (`dark` ou `light`) avec `data-theme` sur `<html>`. Le CSS ajuste aussi `color-scheme`. SmallScreen et LargeScreen partagent le même provider et les mêmes variables.
+
+La préférence est `dark`, `light` ou `system`. Elle est enregistrée dans `localStorage` sous la clé `gameevent.theme-preference`. Sans valeur enregistrée ou si la lecture échoue, le thème sombre s’applique. Si l’écriture échoue, la sélection reste active jusqu’au rechargement. En mode `system`, `matchMedia` suit les changements de `prefers-color-scheme`.
+
+Dans un composant client descendant du provider, importe `useTheme` depuis `@/app/components/ThemeProvider/ThemeProvider`. Utilise `preference` pour identifier la sélection, `resolvedTheme` pour connaître le thème appliqué et `setPreference("system")` pour suivre le système.
+
+Le layout serveur insère un script dans le HTML initial pour appliquer la palette avant le premier affichage. Les composants qui consomment le hook reçoivent un état initial sombre cohérent avec le rendu serveur, puis se synchronisent au montage. Utilise les variables CSS pour que les styles suivent le thème dès le premier affichage.
 
 L'architecture graphique est hybride : SmallScreen et LargeScreen partagent les mêmes tokens et le même design system. Adapter les composants en CSS/Tailwind lorsque la différence est simple ; séparer les compositions lorsque le besoin est réel. Une séparation à partir de 1024 px est une proposition de travail, non une règle figée ; conserver l'échelle Tailwind existante. Les ressources du hero desktop et mobile pourront différer. Tester autour de 360, 768, 1024 et 1440 px, ainsi qu'avec le zoom et la navigation clavier.
 

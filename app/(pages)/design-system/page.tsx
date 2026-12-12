@@ -1,0 +1,166 @@
+import { notFound } from "next/navigation";
+
+import DesignSystemThemeSwitcher from "@/app/components/DesignSystemThemeSwitcher/DesignSystemThemeSwitcher";
+
+import styles from "./page.module.css";
+
+const colorGroups = [
+  {
+    label: "Marque",
+    tokens: [
+      "--brand-forest",
+      "--brand-gold",
+      "--brand-ink",
+    ],
+  },
+  {
+    label: "Surfaces et textes",
+    tokens: [
+      "--color-background",
+      "--color-navigation",
+      "--color-surface",
+      "--color-surface-raised",
+      "--color-text",
+      "--color-text-muted",
+      "--color-accent-text",
+    ],
+  },
+  {
+    label: "Actions",
+    tokens: [
+      "--color-primary",
+      "--color-on-primary",
+      "--color-primary-hover",
+      "--color-primary-pressed",
+      "--color-secondary",
+      "--color-secondary-hover",
+      "--color-on-secondary-solid",
+      "--color-focus",
+    ],
+  },
+  {
+    label: "États et contours",
+    tokens: [
+      "--color-success",
+      "--color-on-success",
+      "--color-warning",
+      "--color-on-warning",
+      "--color-danger",
+      "--color-on-danger",
+      "--color-border",
+      "--color-shadow",
+    ],
+  },
+];
+
+const typography = [
+  ["Titre H1 · LargeScreen", "--type-size-h1-large", "font-pixel"],
+  ["Titre H1 · SmallScreen", "--type-size-h1-small", "font-pixel"],
+  ["Titre H2", "--type-size-h2", "font-pixel"],
+  ["Titre H3", "--type-size-h3", "font-pixel"],
+  ["Titre de carte", "--type-size-card-title", "font-pixel"],
+  ["Corps · Geist", "--type-size-body", "font-sans"],
+  ["Texte secondaire · Geist", "--type-size-small", "font-sans"],
+  ["Code · Geist Mono", "--type-size-body", "font-mono"],
+];
+
+const spacingSteps = [1, 2, 3, 4, 6, 8, 12, 16, 24];
+
+const sectionClass = "border-(length:--border-width) border-ui-border bg-ui-surface p-4 sm:p-6";
+const captionClass = "wrap-anywhere font-mono text-(length:--type-size-small) text-ui-text-muted";
+
+export default function DesignSystemPage() {
+  if (process.env.NODE_ENV !== "development") {
+    notFound();
+  }
+
+  return (
+    <main lang="fr" className="mx-auto w-full max-w-(--content-max-width) px-4 py-8 sm:px-8 sm:py-12">
+      <header className="mb-8 flex flex-wrap items-end justify-between gap-6 border-b-(length:--border-width) border-ui-border pb-6">
+        <h1 className="font-pixel text-(length:--type-size-h1-small) leading-(--type-leading-heading) text-ui-accent-text lg:text-(length:--type-size-h1-large)">
+          Design System GameEvent
+        </h1>
+        <DesignSystemThemeSwitcher />
+      </header>
+
+      <div className="grid gap-6">
+        <section aria-labelledby="palette" className={sectionClass}>
+          <h2 id="palette" className="mb-6 font-pixel text-(length:--type-size-h2)">Palette</h2>
+          <div className="grid gap-6">
+            {colorGroups.map(({ label, tokens }) => (
+              <div key={label}>
+                <h3 className="mb-3 font-pixel text-(length:--type-size-h3)">{label}</h3>
+                <ul className="grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-4">
+                  {tokens.map((token) => (
+                    <li key={token} className="min-w-0 border border-ui-border bg-ui-background p-2">
+                      <span
+                        aria-hidden="true"
+                        className="mb-2 block h-8 border border-ui-border"
+                        style={{ backgroundColor: `var(${token})` }}
+                      />
+                      <code className={captionClass}>{token}</code>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section aria-labelledby="typographie" className={sectionClass}>
+          <h2 id="typographie" className="mb-6 font-pixel text-(length:--type-size-h2)">Typographie</h2>
+          <dl className="grid gap-4">
+            {typography.map(([label, token, font]) => (
+              <div key={label} className="min-w-0 border-b border-ui-border pb-3">
+                <dt className={captionClass}>{label} · {token}</dt>
+                <dd
+                  className={`mt-1 wrap-anywhere ${font} ${font === "font-pixel" ? "leading-(--type-leading-heading)" : ""}`}
+                  style={{ fontSize: `var(${token})` }}
+                >
+                  Prêts pour l’aventure ?
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+
+        <section aria-labelledby="geometrie" className={sectionClass}>
+          <h2 id="geometrie" className="mb-6 font-pixel text-(length:--type-size-h2)">
+            Espacements, bordures et ombres
+          </h2>
+          <div className="grid gap-6 md:grid-cols-2">
+            <div>
+              <h3 className="mb-3 font-pixel text-(length:--type-size-h3)">Grille d’espacement</h3>
+              <ul className="grid gap-2">
+                {spacingSteps.map((step) => (
+                  <li key={step} className="flex items-center gap-3">
+                    <code className={`w-20 ${captionClass}`}>--spacing × {step}</code>
+                    <span
+                      aria-hidden="true"
+                      className="block h-2 max-w-full bg-ui-secondary"
+                      style={{ width: `calc(var(--spacing) * ${step})` }}
+                    />
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div>
+              <h3 className="mb-3 font-pixel text-(length:--type-size-h3)">Contour et reliefs</h3>
+              <ul className="grid gap-4">
+                <li className="border-(length:--border-width) border-ui-border bg-ui-surface-raised p-3">
+                  <code className={captionClass}>--border-width</code>
+                </li>
+                <li className={`border-(length:--border-width) border-ui-border bg-ui-surface-raised p-3 ${styles.smallShadow}`}>
+                  <code className={captionClass}>--shadow-offset-sm</code>
+                </li>
+                <li className={`border-(length:--border-width) border-ui-border bg-ui-surface-raised p-3 ${styles.mediumShadow}`}>
+                  <code className={captionClass}>--shadow-offset-md</code>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  );
+}
