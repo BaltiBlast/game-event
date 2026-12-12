@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 
+import Button from "@/app/components/Button/Button";
 import DesignSystemThemeSwitcher from "@/app/components/DesignSystemThemeSwitcher/DesignSystemThemeSwitcher";
 
 import styles from "./page.module.css";
@@ -84,6 +85,29 @@ export default function DesignSystemPage() {
       </header>
 
       <div className="grid gap-6">
+        <section aria-labelledby="button" className={sectionClass}>
+          <h2 id="button" className="mb-2 font-pixel text-(length:--type-size-h2)">Button</h2>
+          <p className="mb-6 text-ui-text-muted">
+            Survole les boutons actifs, puis utilise Tab pour les cibler et Espace pour les presser.
+          </p>
+          <div className="grid gap-4 sm:grid-cols-2">
+            <div className="border border-ui-border bg-ui-background p-4">
+              <h3 className="mb-4 font-pixel text-(length:--type-size-h3)">Primary</h3>
+              <div className="flex flex-wrap items-center gap-4">
+                <Button>Commencer maintenant</Button>
+                <Button disabled>Indisponible</Button>
+              </div>
+            </div>
+            <div className="border border-ui-border bg-ui-background p-4">
+              <h3 className="mb-4 font-pixel text-(length:--type-size-h3)">Secondary</h3>
+              <div className="flex flex-wrap items-center gap-4">
+                <Button variant="secondary">Voir les scénarios</Button>
+                <Button variant="secondary" disabled>Indisponible</Button>
+              </div>
+            </div>
+          </div>
+        </section>
+
         <section aria-labelledby="palette" className={sectionClass}>
           <h2 id="palette" className="mb-6 font-pixel text-(length:--type-size-h2)">Palette</h2>
           <div className="grid gap-6">
