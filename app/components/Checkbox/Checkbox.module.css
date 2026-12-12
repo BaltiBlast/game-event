@@ -1,0 +1,118 @@
+.label {
+  cursor: pointer;
+}
+
+.label:has(.control:disabled) {
+  cursor: not-allowed;
+  color: var(--color-text-muted);
+}
+
+.box {
+  --corner: var(--border-width);
+  --edge: var(--color-border);
+  --face: var(--color-surface);
+  --staircase: polygon(
+    var(--corner) 0, calc(100% - var(--corner)) 0,
+    calc(100% - var(--corner)) var(--corner), 100% var(--corner),
+    100% calc(100% - var(--corner)), calc(100% - var(--corner)) calc(100% - var(--corner)),
+    calc(100% - var(--corner)) 100%, var(--corner) 100%,
+    var(--corner) calc(100% - var(--corner)), 0 calc(100% - var(--corner)),
+    0 var(--corner), var(--corner) var(--corner)
+  );
+  color: var(--color-on-primary);
+}
+
+.box::before,
+.box::after {
+  position: absolute;
+  content: "";
+}
+
+.box::before {
+  z-index: -2;
+  inset: 0;
+  clip-path: var(--staircase);
+  background-color: var(--edge);
+}
+
+.box::after {
+  z-index: -1;
+  inset: var(--border-width);
+  background-color: var(--face);
+  box-shadow: inset 0 var(--shadow-offset-sm) 0 var(--color-background);
+}
+
+.mark {
+  --mark-size: 20px;
+  width: var(--mark-size);
+  height: var(--mark-size);
+  visibility: hidden;
+}
+
+.control:checked + .box {
+  --edge: var(--color-accent-text);
+  --face: var(--color-primary);
+}
+
+.control:checked + .box .mark {
+  visibility: visible;
+}
+
+.control:checked + .box::after {
+  box-shadow: none;
+}
+
+@media (hover: hover) {
+  .label:where(:hover) .control:where(:enabled) + .box {
+    --edge: var(--color-secondary);
+  }
+
+  .label:where(:hover) .control:where(:checked:enabled) + .box {
+    --edge: var(--color-accent-text);
+    --face: var(--color-primary-hover);
+  }
+}
+
+.label:active .control:enabled + .box {
+  --face: var(--color-surface-raised);
+}
+
+.label:active .control:checked:enabled + .box {
+  --face: var(--color-primary-pressed);
+}
+
+.control:disabled + .box {
+  --edge: var(--color-border);
+  --face: var(--color-navigation);
+}
+
+.control:disabled:checked + .box {
+  --face: var(--color-surface-raised);
+  color: var(--color-text-muted);
+}
+
+.label .control:is([aria-invalid="true"], [aria-invalid="grammar"], [aria-invalid="spelling"]) + .box {
+  --edge: var(--color-danger);
+}
+
+.control:focus-visible + .box {
+  outline: var(--border-width) solid var(--color-focus);
+  outline-offset: var(--shadow-offset-sm);
+}
+
+@media (forced-colors: active) {
+  .control {
+    position: static;
+    grid-row: 1;
+    grid-column: 1;
+    width: auto;
+    height: auto;
+    justify-self: center;
+    translate: none;
+    opacity: 1;
+  }
+
+  .box {
+    display: none;
+  }
+}

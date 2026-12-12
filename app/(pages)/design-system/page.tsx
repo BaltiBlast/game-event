@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 
 import Button from "@/app/components/Button/Button";
 import Card from "@/app/components/Card/Card";
+import Checkbox from "@/app/components/Checkbox/Checkbox";
 import DesignSystemThemeSwitcher from "@/app/components/DesignSystemThemeSwitcher/DesignSystemThemeSwitcher";
 import Icon from "@/app/components/Icon/Icon";
 import { iconPaths } from "@/app/components/Icon/Icon.icons";
@@ -171,6 +172,20 @@ export default function DesignSystemPage() {
             <Textarea label="Message d’invitation" defaultValue="Bienvenue !" error="Précise le lieu du rendez-vous." />
             <Textarea label="Champ désactivé" defaultValue="Saisie indisponible" disabled />
             <Textarea label="Champ en lecture seule" defaultValue={"Itinéraire publié.\nÉtape 1 : la forêt."} readOnly />
+          </div>
+        </section>
+
+        <section aria-labelledby="checkbox" className={sectionClass}>
+          <h2 id="checkbox" className="mb-6 font-pixel text-(length:--type-size-h2)">Checkbox</h2>
+          <div className="grid items-start gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            <Checkbox label="Option non cochée" />
+            <Checkbox label="Option cochée" defaultChecked />
+            <Checkbox label="Confirmer ma participation (obligatoire)" required />
+            <Checkbox label="Recevoir un rappel" description="Le rappel est envoyé avant le départ." />
+            <Checkbox label="Confirmer le créneau" error="Confirme le créneau pour continuer." />
+            <Checkbox label="Option indisponible" disabled />
+            <Checkbox label="Option active et verrouillée" defaultChecked disabled />
+            <Checkbox label="Je souhaite recevoir les informations sur les prochaines aventures et les activités de mon groupe." />
           </div>
         </section>
 
