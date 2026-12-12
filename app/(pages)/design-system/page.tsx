@@ -7,6 +7,7 @@ import Icon from "@/app/components/Icon/Icon";
 import { iconPaths } from "@/app/components/Icon/Icon.icons";
 import type { IconName } from "@/app/components/Icon/Icon.types";
 import Input from "@/app/components/Input/Input";
+import Textarea from "@/app/components/Textarea/Textarea";
 
 import styles from "./page.module.css";
 
@@ -157,6 +158,19 @@ export default function DesignSystemPage() {
             <Input label="Code d’invitation" defaultValue="XY" error="Saisis un code de 6 caractères." />
             <Input label="Champ désactivé" defaultValue="Saisie indisponible" disabled />
             <Input label="Champ en lecture seule" defaultValue="Mode exploration" readOnly />
+          </div>
+        </section>
+
+        <section aria-labelledby="textarea" className={sectionClass}>
+          <h2 id="textarea" className="mb-6 font-pixel text-(length:--type-size-h2)">Textarea</h2>
+          <div className="grid items-start gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            <Textarea label="Champ vide" placeholder="Saisis ton récit" />
+            <Textarea label="Champ prérempli" defaultValue={"La guilde se rassemble.\nLe départ est prévu à l’aube."} />
+            <Textarea label="Récit (obligatoire)" required />
+            <Textarea label="Notes de voyage" description="Utilise une ligne par étape." />
+            <Textarea label="Message d’invitation" defaultValue="Bienvenue !" error="Précise le lieu du rendez-vous." />
+            <Textarea label="Champ désactivé" defaultValue="Saisie indisponible" disabled />
+            <Textarea label="Champ en lecture seule" defaultValue={"Itinéraire publié.\nÉtape 1 : la forêt."} readOnly />
           </div>
         </section>
 
