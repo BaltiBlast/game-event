@@ -4,19 +4,19 @@
 
 Cette charte fixe les fondations graphiques communes de GameEvent, une application permettant d'envoyer des invitations sous forme de mini-jeux d'exploration 2D et de recueillir les réponses des invités.
 
-La [maquette de la landing page](mockups/landing-desktop.png) est la référence visuelle du thème sombre et de l’intégration LargeScreen. Le wording de la maquette est provisoire.
+La [maquette desktop sombre validée](mockups/landing-desktop.png) fixe la seule direction graphique officielle de GameEvent. Toute nouvelle intégration doit reprendre cette référence. Le mode clair est hors périmètre. Les textes de la maquette restent provisoires.
 
 Range les futures maquettes dans `docs/design/mockups/`. Les maquettes servent exclusivement de références visuelles de développement. Ne les utilise jamais directement pour afficher l’interface de l’application.
 
 Le [fond du hero LargeScreen](../../public/assets/landing/hero-background-large.png) est fourni sans texte. Les textes et les éléments interactifs seront superposés en HTML et CSS lors de l’intégration. Une ressource dédiée à la composition SmallScreen pourra être ajoutée ultérieurement.
 
-Direction retenue : RPG / aventure, pixel art moderne, palette Forest (vert forêt et doré), composants pixelisés, interface lisible et sobre. Le thème sombre est la référence graphique. Le thème clair doit conserver la même identité et reste à valider visuellement. Les couleurs ci-dessous sont une normalisation proposée des nuances de la maquette, pas une extraction exhaustive de ses textures.
+Direction retenue : RPG / aventure, pixel art moderne, palette Forest (vert forêt et doré), composants pixelisés, interface lisible et sobre.
 
 ## 2. Couleurs communes
 
-Déclarer les variables CSS sémantiques dans `app/globals.css`. La colonne sombre est la référence initiale ; la colonne claire est une proposition à décliner et à valider. Les composants consomment les variables selon leur rôle, jamais selon une couleur codée en dur. Les alias Tailwind suivent les variables du thème actif.
+Déclare les variables sémantiques dans `:root` de `app/globals.css`, où `color-scheme: dark` fixe aussi le rendu des contrôles natifs. Utilise ces variables selon leur rôle dans les modules CSS et leurs alias Tailwind dans le JSX.
 
-### Couleurs de marque (stables entre les thèmes)
+### Couleurs de marque
 
 | Variable | Valeur | Usage |
 |---|---|---|
@@ -24,35 +24,35 @@ Déclarer les variables CSS sémantiques dans `app/globals.css`. La colonne somb
 | `--brand-gold` | `#FDB92C` | Doré de marque, actions principales, récompenses |
 | `--brand-ink` | `#102019` | Texte sombre sur le doré |
 
-### Couleurs sémantiques (dépendantes du thème)
+### Couleurs sémantiques
 
-| Variable | Sombre | Clair (proposé) | Usage |
-|---|---|---|---|
-| `--color-background` | `#081B18` | `#F4F7F1` | Fond général |
-| `--color-navigation` | `#081716` | `#E8EFE5` | Navbar, footer, navigation |
-| `--color-surface` | `#0B241E` | `#FFFFFF` | Cartes, formulaires, panneaux |
-| `--color-surface-raised` | `#123329` | `#E4EFE5` | Surfaces mises en avant |
-| `--color-text` | `#F8F1DB` | `#102019` | Texte principal |
-| `--color-text-muted` | `#B8CCC1` | `#52665B` | Texte secondaire |
-| `--color-primary` | `#FDB92C` | `#FDB92C` | Bouton principal doré |
-| `--color-on-primary` | `#102019` | `#102019` | Texte sur bouton doré |
-| `--color-primary-hover` | `#FFD35A` | `#F3BE38` | Survol de l'action principale |
-| `--color-primary-pressed` | `#E6A21C` | `#E6A21C` | Action principale pressée |
-| `--color-secondary` | `#65D99A` | `#166534` | Liens, actions secondaires, accents verts |
-| `--color-secondary-hover` | `#8CE8B2` | `#116137` | Survol secondaire |
-| `--color-on-secondary-solid` | `#102019` | `#FFFFFF` | Texte si fond secondaire plein |
-| `--color-accent-text` | `#FDB92C` | `#8B5C09` | Texte doré/brun accessible sur fond normal |
-| `--color-border` | `#397C5E` | `#5E745F` | Bordures de cartes et contrôles |
-| `--color-shadow` | `#04100D` | `#18382B` | Ombres pixelisées |
-| `--color-focus` | `#FFD35A` | `#166534` | Indicateur de focus visible |
-| `--color-success` | `#65D99A` | `#166534` | Texte/icône de succès |
-| `--color-warning` | `#FDB92C` | `#8B5C09` | Texte/icône d'avertissement |
-| `--color-danger` | `#FF9D9D` | `#A11D2D` | Texte/icône d'erreur |
-| `--color-on-success` | `#102019` | `#FFFFFF` | Texte sur fond succès plein |
-| `--color-on-warning` | `#102019` | `#FFFFFF` | Texte sur fond avertissement plein |
-| `--color-on-danger` | `#102019` | `#FFFFFF` | Texte sur fond erreur plein |
+| Variable | Valeur | Usage |
+|---|---|---|
+| `--color-background` | `#081B18` | Fond général |
+| `--color-navigation` | `#081716` | Navbar, footer, navigation |
+| `--color-surface` | `#0B241E` | Cartes, formulaires, panneaux |
+| `--color-surface-raised` | `#123329` | Surfaces mises en avant |
+| `--color-text` | `#F8F1DB` | Texte principal |
+| `--color-text-muted` | `#B8CCC1` | Texte secondaire |
+| `--color-primary` | `#FDB92C` | Bouton principal doré |
+| `--color-on-primary` | `#102019` | Texte sur bouton doré |
+| `--color-primary-hover` | `#FFD35A` | Survol de l'action principale |
+| `--color-primary-pressed` | `#E6A21C` | Action principale pressée |
+| `--color-secondary` | `#65D99A` | Liens, actions secondaires, accents verts |
+| `--color-secondary-hover` | `#8CE8B2` | Survol secondaire |
+| `--color-on-secondary-solid` | `#102019` | Texte si fond secondaire plein |
+| `--color-accent-text` | `#FDB92C` | Texte doré accessible sur fond normal |
+| `--color-border` | `#397C5E` | Bordures de cartes et contrôles |
+| `--color-shadow` | `#04100D` | Ombres pixelisées |
+| `--color-focus` | `#FFD35A` | Indicateur de focus visible |
+| `--color-success` | `#65D99A` | Texte/icône de succès |
+| `--color-warning` | `#FDB92C` | Texte/icône d'avertissement |
+| `--color-danger` | `#FF9D9D` | Texte/icône d'erreur |
+| `--color-on-success` | `#102019` | Texte sur fond succès plein |
+| `--color-on-warning` | `#102019` | Texte sur fond avertissement plein |
+| `--color-on-danger` | `#102019` | Texte sur fond erreur plein |
 
-Le vert et le doré sont les deux seules couleurs d'identité ; le rouge est réservé aux erreurs et actions destructives. Les états doivent rester compréhensibles sans la couleur seule. Ne pas utiliser le doré clair pour du petit texte sur fond blanc : utiliser `--color-accent-text`.
+Le vert et le doré sont les deux seules couleurs d'identité ; le rouge est réservé aux erreurs et actions destructives. Les états doivent rester compréhensibles sans la couleur seule.
 
 ## 3. Typographies
 
@@ -86,6 +86,8 @@ Utiliser une grille d'espacement de 4 px : 4, 8, 12, 16, 24, 32, 48, 64, 96 px. 
 
 ## 5. Composants et assets
 
+En développement, `/design-system` présente chaque composant dans sa version officielle unique, avec ses variantes et états interactifs. Consulte les aperçus de [Button](previews/button-dark.png), [Card](previews/card-dark.png), [Badge](previews/badge-dark.png), [ProgressBar](previews/progressbar-dark.png), [Input](previews/input-dark.png), [Textarea](previews/textarea-dark.png), [Checkbox](previews/checkbox-dark.png), [Select](previews/select-dark.png), [Icon](previews/icon-dark.png).
+
 - Bouton primaire : doré, texte sombre, contour et relief en pixels. Bouton secondaire : fond transparent ou surface, contour vert, texte lisible. Les liens ne sont pas systématiquement des boutons.
 - Cartes : surfaces sobres, bordures pixelisées, contenu moderne et lisible. Champs : contours visibles, labels explicites et erreurs textuelles.
 - Iconographie : [Pixelarticons](https://pixelarticons.com/) est la source officielle de GameEvent. Le [catalogue gratuit v2.4.2](https://github.com/halfmage/pixelarticons/tree/c9ecc2da61afde85dbe539025e3d931c6152ad75/svg) fournit les tracés SVG sélectionnés. La [notice MIT originale](../../app/components/Icon/LICENSE.pixelarticons.txt) est conservée dans le dépôt. Ajoute toute future icône au registre `app/components/Icon/Icon.icons.ts` avant son utilisation et rends-la via `Icon`.
@@ -93,15 +95,7 @@ Utiliser une grille d'espacement de 4 px : 4, 8, 12, 16, 24, 32, 48, 64, 96 px. 
 - Aucun texte, bouton ni navigation ne doit être fusionné dans une image. Utiliser du HTML sémantique pour le contenu et du CSS/SVG pour les formes d'interface. Préserver la netteté des sprites lorsqu'ils sont agrandis et éviter les filtres qui les rendent flous.
 - Les règles de formes complexes pourront être implémentées avec des CSS Modules, notamment `clip-path` ou pseudo-éléments. Ne pas couper les indicateurs de focus ni les zones interactives.
 
-## 6. Thèmes et tailles d'écran
-
-`app/globals.css` fournit les variables sémantiques des deux thèmes. Le `ThemeProvider` applique le thème effectif (`dark` ou `light`) avec `data-theme` sur `<html>`. Le CSS ajuste aussi `color-scheme`. SmallScreen et LargeScreen partagent le même provider et les mêmes variables.
-
-La préférence est `dark`, `light` ou `system`. Elle est enregistrée dans `localStorage` sous la clé `gameevent.theme-preference`. Sans valeur enregistrée ou si la lecture échoue, le thème sombre s’applique. Si l’écriture échoue, la sélection reste active jusqu’au rechargement. En mode `system`, `matchMedia` suit les changements de `prefers-color-scheme`.
-
-Dans un composant client descendant du provider, importe `useTheme` depuis `@/app/components/ThemeProvider/ThemeProvider`. Utilise `preference` pour identifier la sélection, `resolvedTheme` pour connaître le thème appliqué et `setPreference("system")` pour suivre le système.
-
-Le layout serveur insère un script dans le HTML initial pour appliquer la palette avant le premier affichage. Les composants qui consomment le hook reçoivent un état initial sombre cohérent avec le rendu serveur, puis se synchronisent au montage. Utilise les variables CSS pour que les styles suivent le thème dès le premier affichage.
+## 6. Tailles d’écran
 
 L'architecture graphique est hybride : SmallScreen et LargeScreen partagent les mêmes tokens et le même design system. Adapter les composants en CSS/Tailwind lorsque la différence est simple ; séparer les compositions lorsque le besoin est réel. Une séparation à partir de 1024 px est une proposition de travail, non une règle figée ; conserver l'échelle Tailwind existante. Les ressources du hero desktop et mobile pourront différer. Tester autour de 360, 768, 1024 et 1440 px, ainsi qu'avec le zoom et la navigation clavier.
 

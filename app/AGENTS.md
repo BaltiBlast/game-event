@@ -31,6 +31,6 @@ Ne détermine pas la composition graphique à partir du système d'exploitation 
 
 Évite de charger inutilement les ressources graphiques destinées aux autres tailles d'écran.
 
-Les deux variantes doivent respecter le même Design System, prendre en charge les thèmes Light et Dark et proposer les mêmes fonctionnalités.
+Les deux variantes doivent respecter le Design System sombre officiel et proposer les mêmes fonctionnalités.
 
 Lors de l'intégration d'une interface à partir d'une maquette, vérifie systématiquement son comportement sur les petites, moyennes et grandes tailles d'écran.
