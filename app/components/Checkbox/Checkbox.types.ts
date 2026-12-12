@@ -1,7 +1,5 @@
 import type { ComponentPropsWithRef } from "react";
 
-export type CheckboxProps = Omit<ComponentPropsWithRef<"input">, "type"> & {
-  label: string;
-  description?: string;
-  error?: string;
-};
+import type { FormFieldTextProps } from "../FormField/FormField.types";
+
+export type CheckboxProps = Omit<ComponentPropsWithRef<"input">, "type"> & FormFieldTextProps;

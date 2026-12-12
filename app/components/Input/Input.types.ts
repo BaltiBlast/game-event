@@ -1,7 +1,5 @@
 import type { ComponentPropsWithRef } from "react";
 
-export type InputProps = ComponentPropsWithRef<"input"> & {
-  label: string;
-  description?: string;
-  error?: string;
-};
+import type { FormFieldTextProps } from "../FormField/FormField.types";
+
+export type InputProps = ComponentPropsWithRef<"input"> & FormFieldTextProps;
